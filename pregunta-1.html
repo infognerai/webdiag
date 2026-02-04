@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnóstico - Pregunta 1</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.16), transparent 55%), #000000;
+        color: #f3f3f3;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+      }
+
+      .content {
+        max-width: 820px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+
+      .progress {
+        margin-bottom: 28px;
+      }
+
+      .progress-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 17%;
+        background: linear-gradient(90deg, #2f80ff, #6aa6ff);
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: #f3f3f3;
+        font-size: 0.85rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        margin-bottom: 18px;
+      }
+
+      .back-btn:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .error {
+        color: #fca5a5;
+        font-size: 0.9rem;
+        margin-top: 14px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 20px;
+        letter-spacing: 0.02em;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        margin: 28px 0;
+      }
+
+      .options {
+        display: grid;
+        gap: 12px;
+      }
+
+      .option {
+        width: 100%;
+        text-align: left;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: #f3f3f3;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .option strong {
+        display: block;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .option span {
+        display: block;
+        margin-top: 6px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+      }
+
+      .option:hover {
+        background: rgba(47, 128, 255, 0.12);
+        border-color: rgba(47, 128, 255, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .option.active {
+        background: rgba(47, 128, 255, 0.18);
+        border-color: rgba(47, 128, 255, 0.7);
+      }
+
+      .other-field {
+        display: none;
+        margin-top: 12px;
+      }
+
+      .other-field.active {
+        display: block;
+      }
+
+      .other-input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        color: #f3f3f3;
+        font: inherit;
+      }
+
+      .other-input::placeholder {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .microcopy {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 22px;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      .next-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2f80ff, #1a6fe6);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .next-btn:hover {
+        background: linear-gradient(135deg, #1f6be0, #165ec6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(47, 128, 255, 0.35);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 60px 16px;
+        }
+
+        .content {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <button class="back-btn" type="button" onclick="history.back()">← Volver</button>
+        <div class="progress" aria-hidden="true">
+          <div class="progress-top">
+            <span>Paso 1 de 6</span>
+            <span>17%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+        <h1>¿Qué tipo de negocio tienes?</h1>
+        <div class="divider"></div>
+        <p>Esto nos ayuda a entender mejor cómo funciona tu operativa y qué tipo de optimizaciones pueden tener más impacto en tu caso.</p>
+        <div class="divider"></div>
+        <div class="options">
+          <button class="option" type="button">
+            <strong>Servicios profesionales</strong>
+            <span>(consultoría, despachos, freelances, B2B, etc.)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Ecommerce</strong>
+            <span>(tienda online, ventas digitales)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Academia / formación</strong>
+            <span>(cursos, escuelas, formación online o presencial)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Estudio creativo / agencia</strong>
+            <span>(marketing, diseño, comunicación, audiovisual)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Restaurante / negocio local</strong>
+            <span>(local físico, atención al público)</span>
+          </button>
+          <button class="option option-other" type="button">
+            <strong>Otro tipo de negocio</strong>
+          </button>
+        </div>
+        <div class="other-field" id="other-field">
+          <input class="other-input" type="text" placeholder="Escribe tu tipo de negocio" />
+        </div>
+        <p class="microcopy">No hay respuestas correctas o incorrectas. Selecciona la opción que mejor encaje con tu negocio.</p>
+        <div class="actions">
+          <a class="next-btn" href="pregunta-2.html">Siguiente pregunta</a>
+        </div>
+        <p class="error" id="error-msg" role="alert">Selecciona una opción para continuar.</p>
+      </div>
+    </main>
+    <script>
+      const options = document.querySelectorAll(".option");
+      const otherField = document.getElementById("other-field");
+      const otherInput = otherField.querySelector("input");
+      const nextBtn = document.querySelector(".next-btn");
+      const errorMsg = document.getElementById("error-msg");
+      const answersKey = "diagnostico_answers";
+      const sessionKey = "diagnostico_session_id";
+      const startedAtKey = "diagnostico_started_at";
+      const diagnosticIdKey = "diagnostico_id";
+      let selectedOption = "";
+      let isCreatingDraft = false;
+
+      const ensureSession = () => {
+        if (!localStorage.getItem(sessionKey)) {
+          const id = (crypto.randomUUID && crypto.randomUUID()) || `sess_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+          localStorage.setItem(sessionKey, id);
+        }
+        if (!localStorage.getItem(startedAtKey)) {
+          localStorage.setItem(startedAtKey, new Date().toISOString());
+        }
+      };
+
+      const setAnswer = (key, value) => {
+        const current = JSON.parse(localStorage.getItem(answersKey) || "{}");
+        current[key] = value;
+        localStorage.setItem(answersKey, JSON.stringify(current));
+      };
+
+      ensureSession();
+      const createDraft = async () => {
+        if (localStorage.getItem(diagnosticIdKey) || isCreatingDraft) return localStorage.getItem(diagnosticIdKey);
+        isCreatingDraft = true;
+        try {
+          const response = await fetch("/api/diagnostico-draft", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "create",
+              data: {
+                meta: {
+                  user_agent: navigator.userAgent,
+                  referrer: document.referrer,
+                  page: window.location.pathname,
+                },
+              },
+            }),
+          });
+          const data = await response.json();
+          if (data?.diagnostic_id) {
+            localStorage.setItem(diagnosticIdKey, data.diagnostic_id);
+            return data.diagnostic_id;
+          }
+        } catch (error) {
+          // ignore draft create errors
+        } finally {
+          isCreatingDraft = false;
+        }
+        return localStorage.getItem(diagnosticIdKey);
+      };
+
+      const updateDraft = (payload) => {
+        const diagnosticId = localStorage.getItem(diagnosticIdKey);
+        if (!diagnosticId) return;
+        fetch("/api/diagnostico-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "update",
+            diagnostic_id: diagnosticId,
+            data: payload,
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      };
+
+      createDraft();
+
+      options.forEach((option) => {
+        option.addEventListener("click", async () => {
+          options.forEach((btn) => btn.classList.remove("active"));
+          option.classList.add("active");
+
+          const label = option.querySelector("strong")?.textContent?.trim() || "";
+          const map = {
+            "Servicios profesionales": "services",
+            Ecommerce: "ecommerce",
+            "Academia / formación": "academy",
+            "Estudio creativo / agencia": "agency",
+            "Restaurante / negocio local": "local",
+            "Otro tipo de negocio": "other",
+            Otro: "other",
+          };
+          const code = map[label] || "";
+          selectedOption = code;
+          setAnswer("business_type", code);
+          errorMsg.classList.remove("show");
+          if (!localStorage.getItem(diagnosticIdKey)) {
+            await createDraft();
+          }
+
+          if (option.classList.contains("option-other")) {
+            otherField.classList.add("active");
+            otherInput.focus();
+            setAnswer("other_business_type", otherInput.value.trim());
+            updateDraft({
+              business_type: "other",
+              other_business_type: otherInput.value.trim() || null,
+            });
+          } else {
+            otherField.classList.remove("active");
+            otherInput.value = "";
+            setAnswer("other_business_type", "");
+            updateDraft({
+              business_type: code,
+              other_business_type: null,
+            });
+            window.location.href = "pregunta-2.html";
+          }
+        });
+      });
+
+      otherInput.addEventListener("input", () => {
+        if (otherField.classList.contains("active")) {
+          setAnswer("other_business_type", otherInput.value.trim());
+          updateDraft({
+            business_type: "other",
+            other_business_type: otherInput.value.trim() || null,
+          });
+        }
+      });
+
+      const savedAnswers = JSON.parse(localStorage.getItem(answersKey) || "{}");
+      if (savedAnswers.business_type) {
+        options.forEach((option) => {
+          const label = option.querySelector("strong")?.textContent?.trim() || "";
+          const map = {
+            "Servicios profesionales": "services",
+            Ecommerce: "ecommerce",
+            "Academia / formación": "academy",
+            "Estudio creativo / agencia": "agency",
+            "Restaurante / negocio local": "local",
+            "Otro tipo de negocio": "other",
+            Otro: "other",
+          };
+          if (map[label] === savedAnswers.business_type) {
+            options.forEach((btn) => btn.classList.remove("active"));
+            option.classList.add("active");
+            selectedOption = savedAnswers.business_type;
+          }
+        });
+      }
+      if (savedAnswers.business_type === "other") {
+        otherField.classList.add("active");
+        otherInput.value = savedAnswers.other_business_type || "";
+      }
+
+      nextBtn.addEventListener("click", (event) => {
+        if (!selectedOption) {
+          event.preventDefault();
+          errorMsg.textContent = "Selecciona una opción para continuar.";
+          errorMsg.classList.add("show");
+          return;
+        }
+
+        if (otherField.classList.contains("active")) {
+          updateDraft({
+            business_type: "other",
+            other_business_type: otherInput.value.trim() || null,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnóstico gratuito</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.16), transparent 55%), #000000;
+        color: #f3f3f3;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+      }
+
+      .content {
+        max-width: 760px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: #f3f3f3;
+        font-size: 0.85rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        margin-bottom: 20px;
+      }
+
+      .back-btn:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 20px;
+        letter-spacing: 0.02em;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        margin: 28px 0;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2f80ff, #1a6fe6);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        margin-top: 16px;
+      }
+
+      .cta:hover {
+        background: linear-gradient(135deg, #1f6be0, #165ec6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(47, 128, 255, 0.35);
+      }
+
+      .cta-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 60px 16px;
+        }
+
+        .content {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <button class="back-btn" type="button" onclick="history.back()">← Volver</button>
+        <h2>Diagnóstico empresarial gratuito</h2>
+        <div class="divider"></div>
+        <p>En menos de 3 minutos, te haremos unas preguntas sencillas sobre cómo funciona tu negocio.</p>
+        <p>Con esta información detectaremos dónde se pierde tiempo, qué procesos generan fricción y qué se podría optimizar.</p>
+        <p>Al finalizar, obtendrás un diagnóstico claro al instante, totalmente gratuito y sin compromiso.</p>
+        <div class="divider"></div>
+        <div class="cta-wrap">
+          <a class="cta" href="pregunta-1.html">Empezar diagnóstico</a>
+        </div>
+      </div>
+    </main>
+    <script>
+      const keysToClear = [
+        "diagnostico_answers",
+        "diagnostico_session_id",
+        "diagnostico_started_at",
+        "diagnostico_id",
+        "diagnostico_meta",
+        "diagnostico_segment",
+      ];
+
+      keysToClear.forEach((key) => {
+        localStorage.removeItem(key);
+      });
+    </script>
+  </body>
+</html>

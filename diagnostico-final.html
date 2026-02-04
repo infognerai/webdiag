@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnóstico listo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.16), transparent 55%), #000000;
+        color: #f3f3f3;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 32px;
+        padding: 80px 20px;
+      }
+
+      .content {
+        max-width: 820px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+
+      .report {
+        max-width: 900px;
+        text-align: left;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: #f3f3f3;
+        font-size: 0.85rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        margin-bottom: 18px;
+      }
+
+      .back-btn:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 20px;
+        letter-spacing: 0.02em;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 36px 0 12px;
+      }
+
+      h3 {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 28px 0 10px;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        margin: 28px 0;
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 8px;
+      }
+
+      .input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        color: #f3f3f3;
+        font: inherit;
+      }
+
+      .input::placeholder {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2f80ff, #1a6fe6);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .cta:hover {
+        background: linear-gradient(135deg, #1f6be0, #165ec6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(47, 128, 255, 0.35);
+      }
+
+      .microcopy {
+        text-align: center;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 14px;
+      }
+
+      .error {
+        color: #fca5a5;
+        font-size: 0.9rem;
+        margin-top: 12px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      ul {
+        margin: 0 0 16px;
+        padding-left: 18px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      ol {
+        margin: 0 0 16px;
+        padding-left: 22px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .report-content h1 {
+        margin-top: 0;
+      }
+
+      .next-step {
+        margin-top: 20px;
+      }
+
+      .segment-card {
+        margin-top: 16px;
+        padding: 22px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(10, 12, 20, 0.7);
+      }
+
+      .segment-title {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .segment-text {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .segment-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .segment-confirm {
+        margin-top: 12px;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        display: none;
+      }
+
+      .segment-confirm.show {
+        display: block;
+      }
+
+      .segment-confirm.error {
+        color: #ffb4b4;
+      }
+
+      .email-confirm {
+        margin-top: 14px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: rgba(47, 128, 255, 0.12);
+        border: 1px solid rgba(47, 128, 255, 0.35);
+        color: #dbeafe;
+        font-size: 0.95rem;
+        display: none;
+      }
+
+      .email-confirm.show {
+        display: block;
+      }
+
+
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.2), transparent 55%), #000000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .loading-screen.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .loading-card {
+        max-width: 720px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+        text-align: center;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        margin-top: 18px;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #2f80ff, #6aa6ff);
+        transition: width 0.2s ease;
+      }
+
+      .progress-meta {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .loader-text {
+        margin-top: 20px;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .loading-microcopy {
+        margin-top: 16px;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 60px 16px;
+        }
+
+        .content {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+
+        .loading-card {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content" id="email-block">
+        <button class="back-btn" type="button" onclick="history.back()">← Volver</button>
+        <h1>Tu diagnóstico está listo</h1>
+        <div class="divider"></div>
+        <p>Ya hemos analizado tus respuestas.</p>
+        <p>A continuación te mostraremos un diagnóstico claro y orientativo sobre la situación actual de tu negocio.</p>
+        <p>Si quieres, también te lo enviamos por email para que puedas revisarlo con calma más adelante.</p>
+        <div class="divider"></div>
+        <label for="email">Email de contacto</label>
+        <input class="input" id="email" type="email" placeholder="tu@email.com" required />
+        <div class="actions">
+          <button class="cta" type="button" id="show-loading">Ver mi diagnóstico</button>
+        </div>
+        <p class="error" id="email-error" role="alert">Introduce un email válido para continuar.</p>
+        <p class="microcopy">Recibirás un resumen claro y sin compromiso. Puedes darte de baja cuando quieras.</p>
+      </div>
+      <div class="content report" id="diagnosis-block" hidden>
+        <div class="report-content" id="report-content" aria-live="polite"></div>
+        <p class="error" id="report-error" role="alert"></p>
+        <p class="email-confirm" id="email-confirm" role="status"></p>
+        <div class="divider"></div>
+        <section class="next-step" aria-label="Siguiente paso recomendado">
+          <h2>Siguiente paso recomendado</h2>
+          <div class="segment-card" id="block-hot" hidden>
+            <p class="segment-text">
+              Por tu diagnóstico, tiene sentido validar este plan contigo y confirmar alcance y prioridades.
+            </p>
+            <div class="segment-actions">
+              <a class="cta" href="#" id="cta-calendly">Validar el plan (sesión estratégica)</a>
+              <span class="microcopy">30 min. Sin compromiso. Si no encaja, te lo diremos.</span>
+            </div>
+          </div>
+          <div class="segment-card" id="block-warm" hidden>
+            <p class="segment-text">
+              Podemos prepararte una propuesta orientativa basada en tu diagnóstico, con escenarios y rangos, sin llamada obligatoria.
+            </p>
+            <div class="segment-actions">
+              <button class="cta" type="button" id="cta-proposal">Solicitar propuesta orientativa</button>
+              <span class="microcopy">Te la enviamos por email con alcance y rangos estimados.</span>
+            </div>
+            <p class="segment-confirm" id="confirm-proposal">Perfecto. Te enviaremos la propuesta lo antes posible.</p>
+          </div>
+          <div class="segment-card" id="block-cold" hidden>
+            <p class="segment-text">
+              Te enviamos el informe completo para que lo revises con calma. Si más adelante cambia tu contexto, podrás retomarlo.
+            </p>
+            <div class="segment-actions">
+              <button class="cta" type="button" id="cta-report">Recibir informe completo</button>
+            </div>
+            <p class="segment-confirm" id="confirm-report">Listo. Hemos dejado constancia para enviarte el informe completo.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="loading-screen" id="loading-screen" aria-hidden="true">
+      <div class="loading-card">
+        <h1>Analizando tu información</h1>
+        <div class="divider"></div>
+        <p>Estamos revisando tus respuestas para identificar fricciones y oportunidades de mejora.</p>
+        <div class="divider"></div>
+        <p class="loader-text" id="loader-text">Analizando la estructura actual del negocio…</p>
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-meta" id="progress-meta">0%</div>
+        <p class="loading-microcopy">Esto solo tardará unos segundos.</p>
+      </div>
+    </div>
+    <script>
+      const loadingScreen = document.getElementById("loading-screen");
+      const loaderText = document.getElementById("loader-text");
+      const showLoading = document.getElementById("show-loading");
+      const emailInput = document.getElementById("email");
+      const emailError = document.getElementById("email-error");
+      const emailBlock = document.getElementById("email-block");
+      const diagnosisBlock = document.getElementById("diagnosis-block");
+      const reportContent = document.getElementById("report-content");
+      const reportError = document.getElementById("report-error");
+      const emailConfirm = document.getElementById("email-confirm");
+      const blockHot = document.getElementById("block-hot");
+      const blockWarm = document.getElementById("block-warm");
+      const blockCold = document.getElementById("block-cold");
+      const ctaCalendly = document.getElementById("cta-calendly");
+      const ctaProposal = document.getElementById("cta-proposal");
+      const ctaReport = document.getElementById("cta-report");
+      const confirmProposal = document.getElementById("confirm-proposal");
+      const confirmReport = document.getElementById("confirm-report");
+      const progressBar = document.getElementById("progress-bar");
+      const progressMeta = document.getElementById("progress-meta");
+      const answersKey = "diagnostico_answers";
+      const sessionKey = "diagnostico_session_id";
+      const startedAtKey = "diagnostico_started_at";
+      const diagnosticIdKey = "diagnostico_id";
+      const metaKey = "diagnostico_meta";
+      const segmentKey = "diagnostico_segment";
+      const calendlyUrl = "https://calendly.com/gnerai-info/30min";
+      const loaderMessages = [
+        "Analizando la estructura actual del negocio…",
+        "Detectando puntos de fricción operativa…",
+        "Evaluando el potencial de optimización…",
+        "Preparando tu diagnóstico…",
+      ];
+
+      let loaderIndex = 0;
+      let loaderInterval;
+      let progressInterval;
+      const totalDuration = 6800;
+      const progressStep = 100;
+
+      const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      const escapeHtml = (value) =>
+        value
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const formatInline = (value) => {
+        const escaped = escapeHtml(value);
+        return escaped
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>");
+      };
+
+      const ensureHeading = (markdown) => {
+        if (!/^#\s+/m.test(markdown)) {
+          return `# Diagnóstico empresarial\n\n${markdown}`;
+        }
+        return markdown;
+      };
+
+      const decodeHtml = (value) =>
+        String(value ?? "")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .replace(/&amp;/g, "&");
+
+      const normalizeMarkdown = (markdown) => {
+        let normalized = String(markdown ?? "");
+        for (let i = 0; i < 2; i += 1) {
+          normalized = decodeHtml(normalized);
+        }
+        normalized = normalized
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<\/p>/gi, "\n\n")
+          .replace(/<\/h[1-6]>/gi, "\n\n")
+          .replace(/<li>/gi, "- ")
+          .replace(/<\/li>/gi, "\n")
+          .replace(/<\/?(ul|ol)>/gi, "\n");
+        normalized = normalized.replace(/<\/?[^>]+>/g, "");
+        const matches = normalized.match(/\*\*(.)\*\*/g);
+        if (matches && matches.length >= 20) {
+          normalized = normalized.replace(/\*\*(.)\*\*/g, "$1");
+        }
+        return normalized;
+      };
+
+      const renderMarkdown = (markdown) => {
+        reportContent.innerHTML = "";
+        const normalized = normalizeMarkdown(markdown);
+        const lines = normalized.split(/\r?\n/);
+        let paragraph = [];
+        let listEl = null;
+        let listType = null;
+
+        const flushParagraph = () => {
+          if (!paragraph.length) return;
+          const p = document.createElement("p");
+          p.innerHTML = formatInline(paragraph.join(" "));
+          reportContent.appendChild(p);
+          paragraph = [];
+        };
+
+        const flushList = () => {
+          if (listEl) {
+            reportContent.appendChild(listEl);
+            listEl = null;
+            listType = null;
+          }
+        };
+
+        const ensureList = (type) => {
+          if (!listEl || listType !== type) {
+            flushList();
+            listEl = document.createElement(type);
+            listType = type;
+          }
+        };
+
+        lines.forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            flushParagraph();
+            flushList();
+            return;
+          }
+
+          if (trimmed === "---" || trimmed === "—" || trimmed === "⸻") {
+            flushParagraph();
+            flushList();
+            const divider = document.createElement("div");
+            divider.className = "divider";
+            reportContent.appendChild(divider);
+            return;
+          }
+
+          const headingMatch = trimmed.match(/^(#{1,6})\s+(.*)$/);
+          if (headingMatch) {
+            flushParagraph();
+            flushList();
+            const level = headingMatch[1].length;
+            const headingText = headingMatch[2];
+            const tag = level === 1 ? "h1" : level === 2 ? "h2" : "h3";
+            const heading = document.createElement(tag);
+            heading.innerHTML = formatInline(headingText);
+            reportContent.appendChild(heading);
+            return;
+          }
+
+          const unorderedMatch = trimmed.match(/^[-*]\s+(.*)$/);
+          if (unorderedMatch) {
+            flushParagraph();
+            ensureList("ul");
+            const item = document.createElement("li");
+            item.innerHTML = formatInline(unorderedMatch[1]);
+            listEl.appendChild(item);
+            return;
+          }
+
+          const orderedMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+          if (orderedMatch) {
+            flushParagraph();
+            ensureList("ol");
+            const item = document.createElement("li");
+            item.innerHTML = formatInline(orderedMatch[1]);
+            listEl.appendChild(item);
+            return;
+          }
+
+          paragraph.push(trimmed);
+        });
+
+        flushParagraph();
+        flushList();
+      };
+
+      const startLoader = () => {
+        loaderIndex = 0;
+        loaderText.textContent = loaderMessages[loaderIndex];
+        loaderInterval = setInterval(() => {
+          loaderIndex = (loaderIndex + 1) % loaderMessages.length;
+          loaderText.textContent = loaderMessages[loaderIndex];
+        }, 1800);
+
+        let elapsed = 0;
+        progressBar.style.width = "0%";
+        progressMeta.textContent = "0%";
+        progressInterval = setInterval(() => {
+          elapsed += progressStep;
+          const progress = Math.min(100, Math.round((elapsed / totalDuration) * 100));
+          progressBar.style.width = `${progress}%`;
+          progressMeta.textContent = `${progress}%`;
+        }, progressStep);
+      };
+
+      const stopLoader = () => {
+        clearInterval(loaderInterval);
+        clearInterval(progressInterval);
+      };
+
+      const buildSnapshot = () => {
+        const answers = JSON.parse(localStorage.getItem(answersKey) || "{}");
+        return {
+          business_type: answers.business_type || null,
+          other_business_type: answers.other_business_type || null,
+          team_size: answers.team_size || null,
+          frictions: Array.isArray(answers.frictions) ? answers.frictions : [],
+          process_management: answers.process_management || null,
+          priority_level: answers.priority_level || null,
+          improvement_goal: answers.improvement_goal || null,
+        };
+      };
+
+      const sendResponses = async (email, snapshot, diagnosticId) => {
+        const meta = {
+          user_agent: navigator.userAgent,
+          referrer: document.referrer,
+          page: window.location.pathname,
+        };
+        const payload = {
+          email,
+          answers: snapshot,
+          diagnostic_id: diagnosticId,
+          session_id: localStorage.getItem(sessionKey),
+          started_at: localStorage.getItem(startedAtKey),
+          completed_at: new Date().toISOString(),
+          meta,
+        };
+
+        const response = await fetch("/api/diagnostico", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          const errorBody = await response.text();
+          throw new Error(errorBody || "No se pudo guardar el diagnóstico.");
+        }
+        const data = await response.json();
+        if (data?.meta) {
+          localStorage.setItem(metaKey, JSON.stringify(data.meta));
+          if (data.meta.segment) {
+            localStorage.setItem(segmentKey, data.meta.segment);
+          }
+        } else {
+          localStorage.setItem(metaKey, JSON.stringify(meta));
+        }
+      };
+
+      const getStoredMeta = () => {
+        try {
+          return JSON.parse(localStorage.getItem(metaKey) || "{}");
+        } catch (error) {
+          return {};
+        }
+      };
+
+      const updateMetaFlags = async (fields) => {
+        const diagnosticId = localStorage.getItem(diagnosticIdKey);
+        if (!diagnosticId) {
+          throw new Error("No hay sesión activa.");
+        }
+        const nextMeta = { ...getStoredMeta(), ...fields };
+        const response = await fetch("/api/diagnostico-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "update",
+            diagnostic_id: diagnosticId,
+            data: { meta: nextMeta },
+          }),
+        });
+        if (!response.ok) {
+          const errorBody = await response.text();
+          throw new Error(errorBody || "No se pudo guardar la acción.");
+        }
+        localStorage.setItem(metaKey, JSON.stringify(nextMeta));
+      };
+
+      const fetchMetaFromDb = async (diagnosticId) => {
+        const response = await fetch("/api/diagnostico-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "get", diagnostic_id: diagnosticId }),
+        });
+
+        if (!response.ok) {
+          const errorBody = await response.text();
+          throw new Error(errorBody || "No se pudo recuperar el diagnóstico.");
+        }
+
+        return response.json();
+      };
+
+      const ensureDiagnosticId = async () => {
+        const existing = localStorage.getItem(diagnosticIdKey);
+        if (existing) return existing;
+        try {
+          const response = await fetch("/api/diagnostico-draft", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "create",
+              data: {
+                meta: {
+                  user_agent: navigator.userAgent,
+                  referrer: document.referrer,
+                  page: window.location.pathname,
+                },
+              },
+            }),
+          });
+          if (!response.ok) {
+            return null;
+          }
+          const data = await response.json();
+          if (data?.diagnostic_id) {
+            localStorage.setItem(diagnosticIdKey, data.diagnostic_id);
+            return data.diagnostic_id;
+          }
+        } catch (error) {
+          return null;
+        }
+        return null;
+      };
+
+      const resolveSegment = async () => {
+        const storedSegment = localStorage.getItem(segmentKey);
+        if (storedSegment) {
+          return storedSegment;
+        }
+        const diagnosticId = localStorage.getItem(diagnosticIdKey);
+        if (!diagnosticId) {
+          return "cold";
+        }
+        try {
+          const data = await fetchMetaFromDb(diagnosticId);
+          const meta = data?.meta || {};
+          localStorage.setItem(metaKey, JSON.stringify(meta));
+          if (meta.segment) {
+            localStorage.setItem(segmentKey, meta.segment);
+            return meta.segment;
+          }
+        } catch (error) {
+          return "cold";
+        }
+        return "cold";
+      };
+
+      const renderNextStep = (segment) => {
+        blockHot.hidden = true;
+        blockWarm.hidden = true;
+        blockCold.hidden = true;
+
+        if (segment === "hot") {
+          blockHot.hidden = false;
+        } else if (segment === "warm") {
+          blockWarm.hidden = false;
+        } else {
+          blockCold.hidden = false;
+        }
+      };
+
+      const fetchReport = async (diagnosticId) => {
+        const response = await fetch("/api/diagnostics/generate-report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ diagnostic_id: diagnosticId }),
+        });
+
+        if (!response.ok) {
+          const errorBody = await response.text();
+          throw new Error(errorBody || "No se pudo generar el diagnóstico.");
+        }
+
+        const data = await response.json();
+        return data;
+      };
+
+      showLoading.addEventListener("click", async () => {
+        const emailValue = emailInput.value.trim().toLowerCase();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+        if (!emailValid) {
+          emailInput.focus();
+          emailInput.reportValidity?.();
+          emailError.textContent = "Introduce un email válido para continuar.";
+          emailError.classList.add("show");
+          return;
+        }
+        emailError.classList.remove("show");
+        reportError.classList.remove("show");
+        if (emailConfirm) {
+          emailConfirm.classList.remove("show");
+        }
+        showLoading.disabled = true;
+
+        loadingScreen.classList.add("active");
+        loadingScreen.setAttribute("aria-hidden", "false");
+        startLoader();
+        const diagnosticId = await ensureDiagnosticId();
+
+        if (!diagnosticId) {
+          stopLoader();
+          loadingScreen.classList.remove("active");
+          loadingScreen.setAttribute("aria-hidden", "true");
+          showLoading.disabled = false;
+          emailError.textContent = "No pudimos recuperar tu sesión. Vuelve al inicio.";
+          emailError.classList.add("show");
+          return;
+        }
+
+        const snapshot = buildSnapshot();
+
+        try {
+          const reportPromise = (async () => {
+            await sendResponses(emailValue, snapshot, diagnosticId);
+            return fetchReport(diagnosticId);
+          })();
+
+          const [reportData] = await Promise.all([reportPromise, delay(totalDuration)]);
+          const reportMd = reportData?.report_md || "";
+          const finalReport = ensureHeading(reportMd || "");
+          renderMarkdown(finalReport);
+          if (reportData?.meta) {
+            localStorage.setItem(metaKey, JSON.stringify(reportData.meta));
+          }
+          if (emailConfirm) {
+            if (reportData?.meta?.report_email_sent_at) {
+              emailConfirm.textContent =
+                "Te hemos enviado el informe por email. Si no lo ves, revisa la bandeja de spam o promociones.";
+              emailConfirm.classList.add("show");
+            } else {
+              emailConfirm.classList.remove("show");
+            }
+          }
+          emailBlock.hidden = true;
+          diagnosisBlock.hidden = false;
+          const segment = await resolveSegment();
+          renderNextStep(segment);
+        } catch (error) {
+          emailError.textContent = "No pudimos generar tu diagnóstico. Inténtalo de nuevo.";
+          emailError.classList.add("show");
+          showLoading.disabled = false;
+        } finally {
+          stopLoader();
+          loadingScreen.classList.remove("active");
+          loadingScreen.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      ctaCalendly.addEventListener("click", (event) => {
+        event.preventDefault();
+        const opened = window.open(calendlyUrl, "_blank", "noopener");
+        if (!opened) {
+          window.location.href = calendlyUrl;
+        }
+        updateMetaFlags({
+          clicked_calendly: true,
+          clicked_calendly_at: new Date().toISOString(),
+          next_step: "calendly",
+        }).catch(() => {});
+      });
+
+      ctaProposal.addEventListener("click", async () => {
+        ctaProposal.disabled = true;
+        confirmProposal.classList.remove("error");
+        confirmProposal.textContent = "Enviando solicitud…";
+        confirmProposal.classList.add("show");
+        try {
+          await updateMetaFlags({
+            requested_proposal: true,
+            requested_proposal_at: new Date().toISOString(),
+            next_step: "proposal",
+          });
+          confirmProposal.textContent = "Perfecto. Te enviaremos la propuesta lo antes posible.";
+        } catch (error) {
+          ctaProposal.disabled = false;
+          confirmProposal.textContent =
+            "No se pudo registrar tu solicitud. Inténtalo de nuevo.";
+          confirmProposal.classList.add("error");
+        }
+      });
+
+      ctaReport.addEventListener("click", async () => {
+        ctaReport.disabled = true;
+        reportError.classList.remove("show");
+        try {
+          const diagnosticId = localStorage.getItem(diagnosticIdKey);
+          if (!diagnosticId) {
+            throw new Error("No hay sesión activa.");
+          }
+          const response = await fetch("/api/diagnostics/send-report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ diagnostic_id: diagnosticId }),
+          });
+          if (!response.ok) {
+            const errorBody = await response.text();
+            throw new Error(errorBody || "No se pudo enviar el informe por email.");
+          }
+          const data = await response.json();
+          if (data?.meta) {
+            localStorage.setItem(metaKey, JSON.stringify(data.meta));
+          }
+          confirmReport.classList.add("show");
+        } catch (error) {
+          ctaReport.disabled = false;
+          reportError.textContent = "No se pudo enviar el informe por email. Inténtalo de nuevo.";
+          reportError.classList.add("show");
+        }
+      });
+    </script>
+  </body>
+</html>

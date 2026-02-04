@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnóstico - Pregunta 6</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.16), transparent 55%), #000000;
+        color: #f3f3f3;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+      }
+
+      .content {
+        max-width: 840px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+
+      .progress {
+        margin-bottom: 28px;
+      }
+
+      .progress-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, #2f80ff, #6aa6ff);
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: #f3f3f3;
+        font-size: 0.85rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        margin-bottom: 18px;
+      }
+
+      .back-btn:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 20px;
+        letter-spacing: 0.02em;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        margin: 28px 0;
+      }
+
+      .options {
+        display: grid;
+        gap: 12px;
+      }
+
+      .option {
+        width: 100%;
+        text-align: left;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: #f3f3f3;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .option strong {
+        display: block;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .option span {
+        display: block;
+        margin-top: 6px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+      }
+
+      .option:hover {
+        background: rgba(47, 128, 255, 0.12);
+        border-color: rgba(47, 128, 255, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .option.active {
+        background: rgba(47, 128, 255, 0.18);
+        border-color: rgba(47, 128, 255, 0.7);
+      }
+
+      .microcopy {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 22px;
+      }
+
+      .error {
+        color: #fca5a5;
+        font-size: 0.9rem;
+        margin-top: 14px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2f80ff, #1a6fe6);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: linear-gradient(135deg, #1f6be0, #165ec6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(47, 128, 255, 0.35);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 60px 16px;
+        }
+
+        .content {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <button class="back-btn" type="button" onclick="history.back()">← Volver</button>
+        <div class="progress" aria-hidden="true">
+          <div class="progress-top">
+            <span>Paso 6 de 6</span>
+            <span>100%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+        <h1>¿Qué te gustaría mejorar principalmente ahora mismo?</h1>
+        <div class="divider"></div>
+        <p>Elige la opción que mejor represente tu prioridad actual. Nos ayudará a enfocar mejor el diagnóstico.</p>
+        <div class="divider"></div>
+        <div class="options">
+          <button class="option" type="button">
+            <strong>Ahorrar tiempo en el día a día</strong>
+            <span>(menos tareas manuales, menos repetición)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Tener más control y visibilidad</strong>
+            <span>(saber qué pasa sin depender de personas)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Escalar sin contratar más</strong>
+            <span>(crecer sin aumentar estructura)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Reducir errores y olvidos</strong>
+            <span>(procesos más fiables)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Vender mejor / no perder oportunidades</strong>
+            <span>(seguimiento más claro y ordenado)</span>
+          </button>
+          <button class="option" type="button">
+            <strong>Todo lo anterior</strong>
+          </button>
+        </div>
+        <p class="microcopy">No es una decisión definitiva. Las prioridades pueden cambiar con el tiempo.</p>
+        <div class="actions">
+          <a class="submit-btn" href="diagnostico-final.html">Enviar respuestas</a>
+        </div>
+        <p class="error" id="error-msg" role="alert">Selecciona una opción para continuar.</p>
+      </div>
+    </main>
+    <script>
+      const answersKey = "diagnostico_answers";
+      const sessionKey = "diagnostico_session_id";
+      const startedAtKey = "diagnostico_started_at";
+      const diagnosticIdKey = "diagnostico_id";
+      const options = document.querySelectorAll(".option");
+      const submitBtn = document.querySelector(".submit-btn");
+      const errorMsg = document.getElementById("error-msg");
+      let selectedOption = "";
+
+      const ensureSession = () => {
+        if (!localStorage.getItem(sessionKey)) {
+          const id = (crypto.randomUUID && crypto.randomUUID()) || `sess_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+          localStorage.setItem(sessionKey, id);
+        }
+        if (!localStorage.getItem(startedAtKey)) {
+          localStorage.setItem(startedAtKey, new Date().toISOString());
+        }
+      };
+
+      const setAnswer = (key, value) => {
+        const current = JSON.parse(localStorage.getItem(answersKey) || "{}");
+        current[key] = value;
+        localStorage.setItem(answersKey, JSON.stringify(current));
+      };
+
+      const updateDraft = (payload) => {
+        const diagnosticId = localStorage.getItem(diagnosticIdKey);
+        if (!diagnosticId) return;
+        fetch("/api/diagnostico-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "update",
+            diagnostic_id: diagnosticId,
+            data: payload,
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      };
+
+
+      ensureSession();
+
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          options.forEach((btn) => btn.classList.remove("active"));
+          option.classList.add("active");
+          const label = option.querySelector("strong")?.textContent?.trim() || "";
+          const map = {
+            "Ahorrar tiempo en el día a día": "save_time",
+            "Tener más control y visibilidad": "more_control",
+            "Escalar sin contratar más": "scale_without_hiring",
+            "Reducir errores y olvidos": "reduce_errors",
+            "Vender mejor / no perder oportunidades": "sell_better",
+            "Todo lo anterior": "all",
+          };
+          const code = map[label] || "";
+          selectedOption = code;
+          setAnswer("improvement_goal", code);
+          updateDraft({ improvement_goal: code });
+          errorMsg.classList.remove("show");
+          window.location.href = "diagnostico-final.html";
+        });
+      });
+
+      const savedAnswer = JSON.parse(localStorage.getItem(answersKey) || "{}").improvement_goal;
+      if (savedAnswer) {
+        options.forEach((option) => {
+          const label = option.querySelector("strong")?.textContent?.trim() || "";
+          const map = {
+            "Ahorrar tiempo en el día a día": "save_time",
+            "Tener más control y visibilidad": "more_control",
+            "Escalar sin contratar más": "scale_without_hiring",
+            "Reducir errores y olvidos": "reduce_errors",
+            "Vender mejor / no perder oportunidades": "sell_better",
+            "Todo lo anterior": "all",
+          };
+          if (map[label] === savedAnswer) {
+            option.classList.add("active");
+            selectedOption = savedAnswer;
+          }
+        });
+      }
+
+      submitBtn.addEventListener("click", (event) => {
+        if (!selectedOption) {
+          event.preventDefault();
+          errorMsg.classList.add("show");
+        }
+      });
+    </script>
+  </body>
+</html>

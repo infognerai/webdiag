@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TardeosClub - gnerAI</title>
+    <meta
+      name="description"
+      content="Escalado y crecimiento: plataforma para ordenar eventos y tardeos, centralizar información y facilitar el descubrimiento."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gnerai.com//tardeosclub" />
+    <meta property="og:title" content="TardeosClub — gnerAI" />
+    <meta
+      property="og:description"
+      content="Plataforma para descubrir tardeos y eventos con información clara, actualizada y accesible."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://gnerai.com//tardeosclub" />
+    <meta
+      property="og:image"
+      content="https://cdn.prod.website-files.com/69281c3b74e396a39b84689a/6928342afe049a8be49dd856_image%203%20(2).svg"
+    />
+    <meta property="og:image:alt" content="Plataforma de tardeos — gnerAI" />
+    <meta property="og:site_name" content="gnerAI" />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TardeosClub — gnerAI" />
+    <meta
+      name="twitter:description"
+      content="Plataforma para descubrir tardeos y eventos con información clara, actualizada y accesible."
+    />
+    <meta
+      name="twitter:image"
+      content="https://cdn.prod.website-files.com/69281c3b74e396a39b84689a/6928342afe049a8be49dd856_image%203%20(2).svg"
+    />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+
+        function markReady() {
+          var flag = getComputedStyle(root).getPropertyValue("--style-loaded");
+          var bodyEl = document.body;
+          var bodyStyles = bodyEl ? getComputedStyle(bodyEl) : null;
+          var hasStyles = (flag && flag.trim() !== '') || 
+                         (bodyStyles && bodyStyles.fontFamily && bodyStyles.fontFamily !== 'serif' && bodyStyles.color !== 'rgb(0, 0, 0)');
+          
+          if (hasStyles) {
+            root.classList.add("styles-ready");
+            return true;
+          }
+          return false;
+        }
+
+        function checkStyles() {
+          if (markReady()) {
+            return;
+          }
+          
+          // Verificar si el link de estilos ya está cargado
+          var mainLink = document.querySelector("link[data-main-style]");
+          if (mainLink) {
+            if (mainLink.sheet || mainLink.styleSheet) {
+              setTimeout(function() {
+                if (markReady()) return;
+                root.classList.add("styles-ready");
+              }, 100);
+              return;
+            }
+            
+            // Escuchar el evento load solo una vez
+            if (!mainLink.dataset.listenerAdded) {
+              mainLink.dataset.listenerAdded = "true";
+              mainLink.addEventListener("load", function() {
+                setTimeout(markReady, 50);
+              }, { once: true });
+            }
+          }
+        }
+
+        // Verificar inmediatamente
+        checkStyles();
+        
+        // Verificar después de que el DOM esté listo
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", checkStyles);
+        }
+        
+        // Verificar después de que todo esté cargado
+        window.addEventListener("load", function() {
+          setTimeout(checkStyles, 100);
+        }, { once: true });
+        
+        // Fallback: siempre mostrar después de 1 segundo máximo
+        setTimeout(function() {
+          if (!root.classList.contains("styles-ready")) {
+            root.classList.add("styles-ready");
+          }
+        }, 1000);
+      })();
+    </script>
+    <style>
+      html {
+        background: #000;
+      }
+      html.js:not(.styles-ready) body {
+        visibility: hidden;
+        opacity: 0;
+      }
+      html.styles-ready body {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+      /* Fallback: mostrar contenido después de 1.5 segundos si los estilos no cargan */
+      html.js body {
+        animation: showContent 0.3s ease-in 1.5s forwards;
+      }
+      @keyframes showContent {
+        to {
+          visibility: visible;
+          opacity: 1;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        body {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+    <link rel="icon" href="/assets/gnerai_favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles.css"
+      data-main-style="true"
+      data-fallback-href="/styles.css"
+    />
+    <link rel="stylesheet" href="/project-styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Escalado — gnerAI",
+        "description": "Escalado y crecimiento: plataforma para ordenar eventos y tardeos, centralizar información y facilitar el descubrimiento.",
+        "url": "https://gnerai.com//tardeosclub",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "gnerAI",
+          "url": "https://gnerai.com/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="site-header">
+      <nav class="nav">
+        <div class="nav-left">
+          <a class="logo" href="/" aria-label="gnerAI home">
+            <img src="/assets/logo.svg" alt="gnerAI logo" decoding="async" />
+          </a>
+        </div>
+        <div class="nav-center nav-links">
+          <a href="/">Inicio</a>
+          <a href="/#about">Sobre Nosotros</a>
+          <a href="/#projects">Proyectos</a>
+          <a href="/#contact">Contacto</a>
+        </div>
+        <div class="nav-right">
+          <a href="/embu.html" class="btn btn-cta">Diagnóstico gratuito →</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="project-main">
+      <a href="/#projects" class="project-back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        <span>Volver a proyectos</span>
+      </a>
+      <h1 class="project-title">Plataforma de ocio</h1>
+
+      <div class="project-meta-bar">
+        <div class="meta-item">
+          <span class="meta-label">Fecha</span>
+          <span class="meta-value">2025</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Categoría</span>
+          <span class="meta-value">OCIO</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Duración</span>
+          <span class="meta-value">8-10 SEMANAS</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Presupuesto</span>
+          <span class="meta-value">€€€</span>
+        </div>
+      </div>
+
+      <div class="project-banner">
+        <img src="/assets/f_p_4.png" alt="Escalado de eventos — banner del proyecto" decoding="async" class="project-banner-image project-banner-image--p4" />
+      </div>
+
+      <section class="project-content-new">
+        <div class="project-section-new">
+          <h2 class="project-section-title">RESEARCH</h2>
+          <div class="project-section-text">
+            <p>El punto de partida de Tardeos Club es una situación muy concreta: existe una oferta creciente de tardeos y experiencias diurnas, pero la información está dispersa. Los eventos ocurren, el público existe, pero no hay un lugar claro donde encontrarlos.</p>
+            <p>La investigación se centró en analizar cómo las personas descubren este tipo de planes, qué canales utilizan y por qué muchos eventos pasan desapercibidos incluso para quienes están interesados. El problema no es la falta de propuestas, sino la falta de visibilidad, orden y continuidad.</p>
+            <p>De esta observación surge la necesidad de una plataforma que actúe como punto de encuentro entre eventos y comunidad.</p>
+          </div>
+        </div>
+
+        <div class="project-section-new">
+          <h2 class="project-section-title">PROBLEM</h2>
+          <div class="project-section-text">
+            <p>Actualmente, la información sobre tardeos y experiencias similares se reparte entre redes sociales, mensajes privados y publicaciones efímeras. Esto obliga al usuario a estar constantemente atento y genera frustración: eventos que se descubren tarde, planes que se solapan o propuestas que simplemente no llegan al público adecuado.</p>
+            <p>El reto era crear un sistema que permitiera descubrir cuándo y dónde se celebran estos eventos, de forma clara, actualizada y accesible, sin depender de algoritmos ni de búsquedas constantes.</p>
+          </div>
+        </div>
+
+        <div class="project-section-new">
+          <h2 class="project-section-title">DEVELOPMENT</h2>
+          <div class="project-section-text">
+            <p>Tardeos Club se desarrolló como una plataforma digital pensada para agrupar, ordenar y mostrar tardeos y otras experiencias de forma clara. El diseño prioriza la consulta rápida y la comprensión inmediata, especialmente desde móvil.</p>
+            <p>La plataforma permite:</p>
+            <ul>
+              <li>Descubrir eventos por fecha y ubicación</li>
+              <li>Centralizar información dispersa</li>
+              <li>Construir una comunidad alrededor del tardeo</li>
+              <li>Facilitar la visibilidad de propuestas relevantes</li>
+            </ul>
+            <p>El desarrollo se orientó a crear una base sólida, flexible y fácil de mantener, preparada para crecer en número de eventos y usuarios.</p>
+          </div>
+        </div>
+
+        <div class="project-section-new">
+          <h2 class="project-section-title">CONCEPT</h2>
+          <div class="project-section-text">
+            <p>Tardeos Club funciona como un punto de referencia. Un lugar donde la comunidad sabe que puede encontrar qué hacer, cuándo y dónde, sin ruido ni sobreinformación.</p>
+            <p>Más que promocionar eventos, el proyecto ordena una escena que ya existe. El resultado es una herramienta útil tanto para el público como para los organizadores, que aporta visibilidad, continuidad y claridad a un tipo de ocio que estaba disperso.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="project-image-full">
+        <img src="/assets/f_p_4.1.png" alt="Plataforma para descubrir tardeos y eventos" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="project-keywords">
+        <span>EXPLORAR</span>
+        <span class="keyword-star">★</span>
+        <span>EVENTOS</span>
+        <span class="keyword-star">★</span>
+        <span>TARDEOS</span>
+        <span class="keyword-star">★</span>
+        <span>EXPERIENCIAS</span>
+        <span class="keyword-star">★</span>
+        <span>CIUDAD</span>
+      </div>
+    </main>
+    <div class="powered-band">POWERED BY - GNERAI</div>
+
+    <div class="cookie-banner" hidden>
+      <p class="cookie-text">
+        Usamos cookies para mejorar la experiencia y analizar el uso del sitio. Puedes aceptar o rechazar.
+        <a class="cookie-link" href="privacy.html">Más info</a>
+      </p>
+      <div class="cookie-actions">
+        <button class="btn btn-outline" type="button" data-cookie-decline>Rechazar</button>
+        <button class="btn btn-primary" type="button" data-cookie-accept>Aceptar</button>
+      </div>
+    </div>
+    <script src="/script.js"></script>
+  </body>
+</html>

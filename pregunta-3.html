@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnóstico - Pregunta 3</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.16), transparent 55%), #000000;
+        color: #f3f3f3;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+      }
+
+      .content {
+        max-width: 840px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+
+      .progress {
+        margin-bottom: 28px;
+      }
+
+      .progress-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 50%;
+        background: linear-gradient(90deg, #2f80ff, #6aa6ff);
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: #f3f3f3;
+        font-size: 0.85rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        margin-bottom: 18px;
+      }
+
+      .back-btn:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 20px;
+        letter-spacing: 0.02em;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        margin: 28px 0;
+      }
+
+      .options {
+        display: grid;
+        gap: 12px;
+      }
+
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .option:hover {
+        background: rgba(47, 128, 255, 0.12);
+        border-color: rgba(47, 128, 255, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .option.active {
+        background: rgba(47, 128, 255, 0.18);
+        border-color: rgba(47, 128, 255, 0.7);
+      }
+
+      .option input {
+        margin-top: 4px;
+        width: 18px;
+        height: 18px;
+        accent-color: #2f80ff;
+      }
+
+      .option strong {
+        display: block;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .option span {
+        display: block;
+        margin-top: 6px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+      }
+
+      .microcopy {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 22px;
+      }
+
+      .error {
+        color: #fca5a5;
+        font-size: 0.9rem;
+        margin-top: 14px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      .next-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2f80ff, #1a6fe6);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .next-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .next-btn:hover {
+        background: linear-gradient(135deg, #1f6be0, #165ec6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(47, 128, 255, 0.35);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 60px 16px;
+        }
+
+        .content {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <button class="back-btn" type="button" onclick="history.back()">← Volver</button>
+        <div class="progress" aria-hidden="true">
+          <div class="progress-top">
+            <span>Paso 3 de 6</span>
+            <span>50%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+        <h1>¿Dónde sientes que se pierde más tiempo en el día a día?</h1>
+        <div class="divider"></div>
+        <p>Selecciona todas las opciones que apliquen a tu negocio. No es necesario elegir solo una.</p>
+        <div class="divider"></div>
+        <div class="options">
+          <label class="option">
+            <input type="checkbox" data-value="repetitive_tasks" />
+            <div>
+              <strong>Tareas repetitivas</strong>
+              <span>(copiar datos, repetir procesos, tareas manuales)</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="checkbox" data-value="client_leads" />
+            <div>
+              <strong>Gestión de clientes o leads</strong>
+              <span>(entradas desde distintos canales, seguimiento manual)</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="checkbox" data-value="sales_followup" />
+            <div>
+              <strong>Seguimiento de ventas</strong>
+              <span>(recordatorios, estados, oportunidades perdidas)</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="checkbox" data-value="messy_data" />
+            <div>
+              <strong>Información y datos desordenados</strong>
+              <span>(Excel, emails, notas, herramientas sin conexión)</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="checkbox" data-value="internal_comms" />
+            <div>
+              <strong>Comunicación interna</strong>
+              <span>(mensajes dispersos, falta de coordinación)</span>
+            </div>
+          </label>
+          <label class="option">
+            <input type="checkbox" data-value="support" />
+            <div>
+              <strong>Soporte o incidencias</strong>
+              <span>(responder siempre lo mismo, gestión manual)</span>
+            </div>
+          </label>
+        </div>
+        <p class="microcopy">Cuantas más opciones selecciones, más preciso será el diagnóstico final.</p>
+        <div class="actions">
+          <button class="next-btn" type="button" disabled>Continuar</button>
+        </div>
+        <p class="error" id="error-msg" role="alert">Selecciona al menos una opción para continuar.</p>
+      </div>
+    </main>
+    <script>
+      const answersKey = "diagnostico_answers";
+      const sessionKey = "diagnostico_session_id";
+      const startedAtKey = "diagnostico_started_at";
+      const diagnosticIdKey = "diagnostico_id";
+      const checkboxes = Array.from(document.querySelectorAll(".option input"));
+      const nextBtn = document.querySelector(".next-btn");
+      const errorMsg = document.getElementById("error-msg");
+
+      const ensureSession = () => {
+        if (!localStorage.getItem(sessionKey)) {
+          const id = (crypto.randomUUID && crypto.randomUUID()) || `sess_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+          localStorage.setItem(sessionKey, id);
+        }
+        if (!localStorage.getItem(startedAtKey)) {
+          localStorage.setItem(startedAtKey, new Date().toISOString());
+        }
+      };
+
+      const setAnswer = (key, value) => {
+        const current = JSON.parse(localStorage.getItem(answersKey) || "{}");
+        current[key] = value;
+        localStorage.setItem(answersKey, JSON.stringify(current));
+      };
+
+      const updateDraft = (payload) => {
+        const diagnosticId = localStorage.getItem(diagnosticIdKey);
+        if (!diagnosticId) return;
+        fetch("/api/diagnostico-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "update",
+            diagnostic_id: diagnosticId,
+            data: payload,
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      };
+
+      const updateSelection = (skipDraft = false) => {
+        const selected = checkboxes
+          .filter((input) => input.checked)
+          .map((input) => input.dataset.value)
+          .filter(Boolean);
+        setAnswer("frictions", selected);
+        if (!skipDraft) {
+          updateDraft({ frictions: selected });
+        }
+        if (selected.length > 0) {
+          errorMsg.classList.remove("show");
+          nextBtn.disabled = false;
+        } else {
+          nextBtn.disabled = true;
+        }
+      };
+
+      ensureSession();
+      const savedAnswers = JSON.parse(localStorage.getItem(answersKey) || "{}");
+      if (Array.isArray(savedAnswers.frictions)) {
+        checkboxes.forEach((input) => {
+          if (savedAnswers.frictions.includes(input.dataset.value)) {
+            input.checked = true;
+            input.closest(".option")?.classList.add("active");
+          }
+        });
+      }
+      checkboxes.forEach((input) =>
+        input.addEventListener("change", () => {
+          input.closest(".option")?.classList.toggle("active", input.checked);
+          updateSelection();
+        })
+      );
+      updateSelection(true);
+
+      nextBtn.addEventListener("click", (event) => {
+        const selected = checkboxes.filter((input) => input.checked);
+        if (selected.length === 0) {
+          event.preventDefault();
+          errorMsg.classList.add("show");
+          nextBtn.disabled = true;
+          return;
+        }
+        window.location.href = "pregunta-4.html";
+      });
+    </script>
+  </body>
+</html>

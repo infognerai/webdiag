@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnóstico empresarial</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(47, 128, 255, 0.16), transparent 55%), #000000;
+        color: #f3f3f3;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 80px 20px;
+      }
+
+      .content {
+        max-width: 900px;
+        width: 100%;
+        padding: 48px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(20, 24, 34, 0.7), rgba(6, 8, 16, 0.8));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        margin: 0 0 12px;
+        letter-spacing: 0.02em;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 36px 0 12px;
+      }
+
+      p {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        margin: 28px 0;
+      }
+
+      ul {
+        margin: 0 0 16px;
+        padding-left: 18px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .cta-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2f80ff, #1a6fe6);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .cta:hover {
+        background: linear-gradient(135deg, #1f6be0, #165ec6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(47, 128, 255, 0.35);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 60px 16px;
+        }
+
+        .content {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <h1>Diagnóstico empresarial</h1>
+        <p>Análisis orientativo basado en la información que nos has facilitado sobre tu negocio.</p>
+        <div class="divider"></div>
+        <p>A partir de tus respuestas, hemos realizado un análisis general del funcionamiento actual de tu negocio, centrándonos en cómo se gestionan los procesos, dónde se genera fricción y qué margen de mejora existe a nivel operativo.</p>
+        <p>Este diagnóstico no pretende ser un informe técnico ni una auditoría exhaustiva, sino una lectura clara y realista de la situación actual, pensada para ayudarte a entender qué está pasando y por qué.</p>
+        <div class="divider"></div>
+
+        <h2>1. Situación actual del negocio</h2>
+        <p>Por el tipo de negocio y el tamaño del equipo que nos indicas, tu empresa se encuentra en una fase en la que la operativa diaria empieza a tener más peso que antes.</p>
+        <p>Es habitual que, en este punto:</p>
+        <ul>
+          <li>muchos procesos dependan todavía de personas,</li>
+          <li>la información esté repartida entre distintas herramientas,</li>
+          <li>y parte del trabajo diario consista en repetir tareas similares una y otra vez.</li>
+        </ul>
+        <p>Esto no significa que el negocio esté mal gestionado. Significa que ha crecido más rápido que su estructura operativa.</p>
+        <div class="divider"></div>
+
+        <h2>2. Fricciones detectadas</h2>
+        <p>En base a tus respuestas, hemos identificado varios puntos donde se concentra la mayor parte del esfuerzo operativo.</p>
+        <p>Estas fricciones suelen manifestarse en forma de:</p>
+        <ul>
+          <li>tiempo perdido en tareas manuales,</li>
+          <li>dificultad para hacer seguimiento continuo,</li>
+          <li>dependencia de recordar cosas importantes,</li>
+          <li>y sensación de desorden a pesar de trabajar muchas horas.</li>
+        </ul>
+        <p>Cuando estas situaciones se repiten, el problema no suele ser de personas, sino de sistema.</p>
+        <div class="divider"></div>
+
+        <h2>3. Impacto de estas fricciones en el día a día</h2>
+        <p>Aunque cada fricción por separado pueda parecer asumible, su acumulación tiene un impacto claro:</p>
+        <ul>
+          <li>Se invierte más tiempo del necesario en tareas de poco valor.</li>
+          <li>Se pierden oportunidades por falta de seguimiento.</li>
+          <li>Se generan errores o duplicidades difíciles de detectar.</li>
+          <li>La escalabilidad se vuelve limitada sin aumentar carga de trabajo.</li>
+        </ul>
+        <p>En este contexto, trabajar más horas no soluciona el problema, solo lo mantiene.</p>
+        <div class="divider"></div>
+
+        <h2>4. Nivel de madurez operativa</h2>
+        <p>Por la forma en la que gestionas actualmente tus procesos, tu negocio presenta un nivel de madurez operativa medio.</p>
+        <p>Esto implica que:</p>
+        <ul>
+          <li>ya existe cierta organización,</li>
+          <li>pero no hay un sistema que conecte todo de forma coherente,</li>
+          <li>y la operativa depende en gran medida de intervención manual.</li>
+        </ul>
+        <p>Este punto es clave, porque indica que hay margen de mejora real sin necesidad de cambios drásticos.</p>
+        <div class="divider"></div>
+
+        <h2>5. Potencial de optimización</h2>
+        <p>Con el contexto actual, el potencial de optimización se encuentra principalmente en:</p>
+        <ul>
+          <li>reducir tareas repetitivas,</li>
+          <li>centralizar información relevante,</li>
+          <li>mejorar el seguimiento de procesos clave,</li>
+          <li>y ganar visibilidad sobre lo que ocurre sin esfuerzo adicional.</li>
+        </ul>
+        <p>En muchos negocios con una estructura similar, pequeños cambios bien diseñados generan mejoras visibles en pocas semanas.</p>
+        <div class="divider"></div>
+
+        <h2>6. Lectura general</h2>
+        <p>En resumen, el diagnóstico indica que tu negocio:</p>
+        <ul>
+          <li>funciona,</li>
+          <li>tiene tracción,</li>
+          <li>pero está empezando a verse limitado por su propia operativa.</li>
+        </ul>
+        <p>Esto es una señal habitual de crecimiento, no un problema puntual. La diferencia está en si se actúa a tiempo o se normaliza la fricción.</p>
+        <div class="divider"></div>
+
+        <h2>Nota importante</h2>
+        <p>Este diagnóstico es orientativo y se basa únicamente en la información que nos has facilitado. No sustituye a un análisis técnico detallado, pero sí ofrece una base clara para decidir si tiene sentido profundizar.</p>
+        <div class="divider"></div>
+
+        <div class="cta-wrap">
+          <a class="cta" href="plan-recomendado.html">Ver cómo se podría resolver</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0b0b"/>
+      <stop offset="100%" stop-color="#101322"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.9" cy="0.2" r="0.6">
+      <stop offset="0%" stop-color="#2f6bff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2f6bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="80" y="285" fill="#ffffff" font-size="88" font-weight="800" font-family="Manrope, Arial, sans-serif">
+    gnerAI®
+  </text>
+  <text x="80" y="360" fill="#cbd5f5" font-size="32" font-weight="500" font-family="Manrope, Arial, sans-serif">
+    Soluciones tecnologicas disenadas para empresas
+  </text>
+</svg>

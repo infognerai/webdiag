@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrazea - gnerAI</title>
+    <meta
+      name="description"
+      content="Automatización y sistema digital para estructurar proyectos complejos, centralizar documentación y mejorar la trazabilidad con clientes."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gnerai.com//terrazea" />
+    <meta property="og:title" content="Terrazea — gnerAI" />
+    <meta
+      property="og:description"
+      content="Sistema digital modular para ordenar proyectos, mejorar seguimiento y escalar la gestión sin perder calidad."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://gnerai.com//terrazea" />
+    <meta
+      property="og:image"
+      content="https://cdn.prod.website-files.com/6925368c84535d51ca6296ea/692596d5da31c0494e4aba78_Rectangle%202%20(1).webp"
+    />
+    <meta property="og:image:alt" content="Sistema digital para gestión de proyectos — gnerAI" />
+    <meta property="og:site_name" content="gnerAI" />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Terrazea — gnerAI" />
+    <meta
+      name="twitter:description"
+      content="Sistema digital modular para ordenar proyectos, mejorar seguimiento y escalar la gestión sin perder calidad."
+    />
+    <meta
+      name="twitter:image"
+      content="https://cdn.prod.website-files.com/6925368c84535d51ca6296ea/692596d5da31c0494e4aba78_Rectangle%202%20(1).webp"
+    />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+
+        function markReady() {
+          var flag = getComputedStyle(root).getPropertyValue("--style-loaded");
+          var bodyEl = document.body;
+          var bodyStyles = bodyEl ? getComputedStyle(bodyEl) : null;
+          var hasStyles = (flag && flag.trim() !== '') || 
+                         (bodyStyles && bodyStyles.fontFamily && bodyStyles.fontFamily !== 'serif' && bodyStyles.color !== 'rgb(0, 0, 0)');
+          
+          if (hasStyles) {
+            root.classList.add("styles-ready");
+            return true;
+          }
+          return false;
+        }
+
+        function checkStyles() {
+          if (markReady()) {
+            return;
+          }
+          
+          var mainLink = document.querySelector("link[data-main-style]");
+          if (mainLink) {
+            if (mainLink.sheet || mainLink.styleSheet) {
+              setTimeout(function() {
+                if (markReady()) return;
+                root.classList.add("styles-ready");
+              }, 100);
+              return;
+            }
+            
+            if (!mainLink.dataset.listenerAdded) {
+              mainLink.dataset.listenerAdded = "true";
+              mainLink.addEventListener("load", function() {
+                setTimeout(markReady, 50);
+              }, { once: true });
+            }
+          }
+        }
+
+        checkStyles();
+        
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", checkStyles);
+        }
+        
+        window.addEventListener("load", function() {
+          setTimeout(checkStyles, 100);
+        }, { once: true });
+        
+        setTimeout(function() {
+          if (!root.classList.contains("styles-ready")) {
+            root.classList.add("styles-ready");
+          }
+        }, 1000);
+      })();
+    </script>
+    <style>
+      html {
+        background: #000;
+      }
+      html.js:not(.styles-ready) body {
+        visibility: hidden;
+      }
+      html.styles-ready body {
+        visibility: visible;
+      }
+    </style>
+    <noscript>
+      <style>
+        body {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+    <link rel="icon" href="/assets/gnerai_favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles.css"
+      data-main-style="true"
+      data-fallback-href="/styles.css"
+    />
+    <link rel="stylesheet" href="/project-styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Automatización — gnerAI",
+        "description": "Automatización y sistema digital para estructurar proyectos complejos, centralizar documentación y mejorar la trazabilidad con clientes.",
+        "url": "https://gnerai.com//terrazea",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "gnerAI",
+          "url": "https://gnerai.com/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="site-header">
+      <nav class="nav">
+        <div class="nav-left">
+          <a class="logo" href="/" aria-label="gnerAI home">
+            <img src="/assets/logo.svg" alt="gnerAI logo" decoding="async" />
+          </a>
+        </div>
+        <div class="nav-center nav-links">
+          <a href="/">Inicio</a>
+          <a href="/#about">Sobre Nosotros</a>
+          <a href="/#projects">Proyectos</a>
+          <a href="/#contact">Contacto</a>
+        </div>
+        <div class="nav-right">
+          <a href="/diagnostico-gratuito.html" class="btn btn-cta">Diagnóstico gratuito →</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="project-main">
+      <a href="/#projects" class="project-back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        <span>Volver a proyectos</span>
+      </a>
+      <h1 class="project-title">Portal cliente para reforma de exteriores</h1>
+
+        <div class="project-meta-bar">
+          <div class="meta-item">
+            <span class="meta-label">Fecha</span>
+            <span class="meta-value">2025</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Categoría</span>
+            <span class="meta-value">SOFTWARE</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duración</span>
+            <span class="meta-value">8-9 SEMANAS</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Presupuesto</span>
+            <span class="meta-value">€€€€</span>
+          </div>
+        </div>
+
+      <div class="project-banner">
+        <img src="/assets/f_p_2.png" alt="Automatización de proyectos — banner del proyecto" decoding="async" />
+      </div>
+
+      <section class="project-content-new">
+        <div class="project-section-new">
+          <h2 class="project-section-title">RESEARCH</h2>
+          <div class="project-section-text">
+            <p>Terrazea trabaja con proyectos de exterior de alta complejidad, donde cada terraza es única y el proceso combina diseño, técnica, decisiones de cliente y coordinación interna. Con el tiempo, este flujo artesanal —clave para la calidad del resultado— empezó a generar fricciones a nivel de gestión, seguimiento y escalabilidad.</p>
+            <p>La fase de investigación se centró en analizar cómo se estructuraban los proyectos, qué información se repetía, dónde se perdía trazabilidad y cómo se comunicaban las decisiones entre equipo y cliente. El objetivo no era estandarizar el diseño, sino ordenar el proceso sin perder identidad ni control creativo.</p>
+            <p>De este análisis surgió la necesidad de un sistema digital que acompañara el proyecto de principio a fin, actuando como un espacio común de información clara y compartida.</p>
+          </div>
+        </div>
+
+        <div class="project-section-new">
+          <h2 class="project-section-title">PROBLEM</h2>
+          <div class="project-section-text">
+            <p>El proceso tradicional dependía en gran medida de documentos dispersos, intercambios manuales y seguimiento informal de decisiones. Esto dificultaba la visión global del proyecto, aumentaba el riesgo de errores y hacía complejo escalar el modelo sin perder coherencia.</p>
+            <p>El reto era diseñar un sistema que permitiera estructurar el proceso de trabajo, centralizar la información clave y mejorar la comunicación con el cliente, sin convertir el proyecto en algo rígido ni industrializado.</p>
+          </div>
+        </div>
+
+        <div class="project-section-new">
+          <h2 class="project-section-title">DEVELOPMENT</h2>
+          <div class="project-section-text">
+            <p>Terrazea ClientZone se desarrolló como una plataforma digital modular, pensada para acompañar cada proyecto desde la fase inicial hasta su ejecución. El sistema organiza la información por módulos, fases y decisiones, permitiendo un seguimiento claro tanto para el equipo interno como para el cliente.</p>
+            <p>La plataforma integra:</p>
+            <ul>
+              <li>Estructuración modular del proyecto</li>
+              <li>Centralización de documentación y decisiones</li>
+              <li>Seguimiento de fases y estados</li>
+              <li>Espacio de consulta claro para el cliente</li>
+            </ul>
+            <p>El desarrollo priorizó la claridad, la coherencia visual y la facilidad de uso, asegurando que la herramienta apoyara el trabajo del estudio sin interferir en su dinámica creativa.</p>
+          </div>
+        </div>
+
+        <div class="project-section-new">
+          <h2 class="project-section-title">CONCEPT</h2>
+          <div class="project-section-text">
+            <p>ClientZone no sustituye el proceso artesanal de Terrazea, lo refuerza. El sistema actúa como una capa organizativa que aporta orden, trazabilidad y coherencia a proyectos complejos, manteniendo intacta la identidad del estudio.</p>
+            <p>Tras su implementación, el equipo dispone de una visión más clara del estado de cada proyecto, se reducen fricciones internas y el cliente gana transparencia y confianza durante todo el proceso. El resultado es un modelo de trabajo más sólido, preparado para crecer sin perder calidad ni criterio.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="project-image-full">
+        <img src="/assets/f_p_2.1.png" alt="Sistema digital modular para gestión de proyectos" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="project-keywords">
+        <span>AUTOMATIZACIÓN</span>
+        <span class="keyword-star">★</span>
+        <span>WORKFLOW</span>
+        <span class="keyword-star">★</span>
+        <span>EFICIENCIA</span>
+        <span class="keyword-star">★</span>
+        <span>PROCESOS</span>
+        <span class="keyword-star">★</span>
+        <span>OPTIMIZACIÓN</span>
+      </div>
+    </main>
+    <div class="powered-band">POWERED BY - GNERAI</div>
+
+    <div class="cookie-banner" hidden>
+      <p class="cookie-text">
+        Usamos cookies para mejorar la experiencia y analizar el uso del sitio. Puedes aceptar o rechazar.
+        <a class="cookie-link" href="privacy.html">Más info</a>
+      </p>
+      <div class="cookie-actions">
+        <button class="btn btn-outline" type="button" data-cookie-decline>Rechazar</button>
+        <button class="btn btn-primary" type="button" data-cookie-accept>Aceptar</button>
+      </div>
+    </div>
+    <script src="/script.js"></script>
+  </body>
+</html>
